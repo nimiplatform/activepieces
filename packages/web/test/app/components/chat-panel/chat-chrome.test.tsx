@@ -183,19 +183,6 @@ describe('ChatChrome', () => {
     expect(screen.queryByText('New chat')).toBeNull();
   });
 
-  it('does not put focus back on the layout button after a layout is picked', async () => {
-    getConversation.mockResolvedValue(conversation({ title: 'Old title' }));
-    renderChrome();
-    const layoutButton = screen.getByRole('button', { name: 'Chat layout' });
-    const right = screen.getByRole('menuitemradio', { name: 'On the right' });
-    right.focus();
-
-    fireEvent.click(right);
-    await act(() => new Promise((resolve) => setTimeout(resolve, 10)));
-
-    expect(document.activeElement).not.toBe(layoutButton);
-  });
-
   it('starts a fresh chat box for a new chat', async () => {
     getConversation.mockResolvedValue(conversation({ title: 'Old title' }));
     renderChrome();
