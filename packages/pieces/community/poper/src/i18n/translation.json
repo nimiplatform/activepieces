@@ -1,7 +1,0 @@
-{
-  "AI popup builder that turns website visitors into leads and customers.": "AI popup builder that turns website visitors into leads and customers.",
-  "New Lead": "New Lead",
-  "Triggers when a Poper popup captures a new lead.": "Triggers when a Poper popup captures a new lead.",
-  "Markdown": "Markdown",
-  "1. In [Poper](https://app.poper.ai/), open your popup and click **Edit Popup**.\n2. Open the **Integrations** tab and choose **Webhooks**.\n3. Name the webhook and paste this URL:\n   ```text\n   {{webhookUrl}}\n   ```\n4. Click **Connect**, then save the popup.\n": "1. In [Poper](https://app.poper.ai/), open your popup and click **Edit Popup**.\n2. Open the **Integrations** tab and choose **Webhooks**.\n3. Name the webhook and paste this URL:\n   ```text\n   {{webhookUrl}}\n   ```\n4. Click **Connect**, then save the popup.\n"
-}

@@ -1,7 +1,0 @@
-{
-  "PDF editing and generation tool": "PDF editing and generation tool",
-  "New Submission": "New Submission",
-  "Triggers when someone submits a SimplePDF form": "Triggers when someone submits a SimplePDF form",
-  "Markdown": "Markdown",
-  "\n1. Paste this URL as the endpoint of your SimplePDF webhook integration:\n```text\n{{webhookUrl}}\n```\n2. Click **Update** and leave the other settings unchanged.\n\n[How to configure webhooks in SimplePDF](https://simplepdf.eu/help/how-to/configure-webhooks-pdf-form-submissions)\n": "\n1. Paste this URL as the endpoint of your SimplePDF webhook integration:\n```text\n{{webhookUrl}}\n```\n2. Click **Update** and leave the other settings unchanged.\n\n[How to configure webhooks in SimplePDF](https://simplepdf.eu/help/how-to/configure-webhooks-pdf-form-submissions)\n"
-}

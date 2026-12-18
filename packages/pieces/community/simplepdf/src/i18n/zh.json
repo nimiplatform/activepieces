@@ -1,7 +1,0 @@
-{
-  "PDF editing and generation tool": "PDF 编辑和生成工具",
-  "New Submission": "新建提交",
-  "Triggers when someone submits a SimplePDF form": "当有人提交 SimplePDF 表单时触发",
-  "Markdown": "Markdown",
-  "\n1. Paste this URL as the endpoint of your SimplePDF webhook integration:\n```text\n{{webhookUrl}}\n```\n2. Click **Update** and leave the other settings unchanged.\n\n[How to configure webhooks in SimplePDF](https://simplepdf.eu/help/how-to/configure-webhooks-pdf-form-submissions)\n": "\n1. 将此 URL 粘贴为你的 SimplePDF webhook 集成的 endpoint：\n```text\n{{webhookUrl}}\n```\n2. 点击 **Update** 并保持其他设置不变。\n\n[如何在 SimplePDF 中配置 webhooks](https://simplepdf.eu/help/how-to/configure-webhooks-pdf-form-submissions)\n"
-}

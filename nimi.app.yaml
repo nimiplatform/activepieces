@@ -1,0 +1,78 @@
+schema_version: 2
+manifest_role: submitted-input
+profile: standalone
+app_id: io.github.nimiplatform.activepieces
+public_slug: activepieces
+carriers:
+  - managed-web
+  - web
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: Activepieces
+    summary: Local-first visual workflow automation studio with branching flow builder, expression interpolation, deterministic local simulator, run history inspector, starter templates, JSON import/export, and on-demand Nimi AI Flow Architect.
+  zh:
+    display_name: Activepieces 自动化工作流
+    summary: 本地优先的可视化自动化工作流工作室，内置分支流程画布、表达式插值、确定性逐步模拟器、运行历史与 JSON 检视器、开箱即用模板、JSON 导入导出以及按需 Nimi AI 流程架构师。
+app_access:
+  - runtime.consume
+  - integration.provide
+ai_slots:
+  - slot_id: flow_architect
+    capability_contract: text.generate
+    label: AI Flow Architect
+    description: Generates runnable multi-step automation workflows from natural-language goals and audits active flows and simulation run logs for missing error paths, expression typos, or simplification wins.
+    required: true
+remote_access:
+  mode: direct
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4474
+  web:
+    command: pnpm run dev:web-renderer
+    local_port: 4474
+safety_profile:
+  intended_audience: general
+  content_descriptors: []
+  ai:
+    direct_interaction: true
+    interaction_notice: present
+    risk_features: []
+    subject_notice: not-applicable
+    outputs:
+      - modality: text
+        exposure: exportable
+        publication_control: not-applicable
+        in_product_notice: present
+        export_visible_marking: absent
+        machine_readable_marking: absent
+  data_practices:
+    publisher_direct_external_network: false
+    telemetry: []
+    third_party_account: none
+    user_content_sharing: none
+    commercial_features: []
+    sensitive_data_categories: []
+  high_impact_decision_uses: []
+metadata:
+  icon: assets/icon.png
+  author: Activepieces Inc. and Activepieces contributors; Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/activepieces
+  support_url: https://github.com/nimiplatform/activepieces/issues
