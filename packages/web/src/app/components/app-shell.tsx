@@ -116,7 +116,12 @@ function AppShell({ handle }: { handle: RouteHandle }) {
   const isBuilder = handle.shell === 'builder';
   const chatWidth = useChatWidth();
   useEffect(() => layoutMove.watchKeyPresses(), []);
-  const tightInset = isBuilder && chatWidth !== 'left' && chatWidth !== 'right';
+  const dockPreview = useChatPanel((s) => s.dockPreview);
+  const tightInset =
+    isBuilder &&
+    chatWidth !== 'left' &&
+    chatWidth !== 'right' &&
+    dockPreview === null;
   const headerShown = useShellHeaderShown(handle) && !embedded;
   const headerProjectId =
     handle.projectHeader === true && !isNil(projectId) && projectId !== ''
@@ -154,6 +159,7 @@ function AppShell({ handle }: { handle: RouteHandle }) {
         >
           <SidebarInset className="flex flex-col h-full overflow-hidden bg-gray-2">
             <div
+              data-shell-inset
               className={cn(
                 'relative flex-1 flex flex-col overflow-hidden',
                 !embedded &&
