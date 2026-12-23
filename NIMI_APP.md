@@ -1,32 +1,24 @@
-# Activepieces
+# Activepieces — Native REST API v1 Companion
 
-Build, simulate, and debug multi-step visual automation workflows locally in your browser—with zero backend setup or account wall.
+Connect Nimi Desktop directly to your self-hosted Activepieces instance (100% MIT-clean companion; zero enterprise `ee/` code, zero fake local simulators).
 
-## What you can do today
+## What You Can Do
 
-- **Design & Run Visual Flows Immediately**: Open directly into pre-built local automation workflows on Activepieces' interactive flow canvas. Click **Run Flow** on any flow to execute every step deterministically in your browser with live expression interpolation (`{{trigger.body.email}}`), branch routing, per-step timing in milliseconds, and a structured JSON Run Inspector.
-- **Compose Vertical & Branching Automations**: Add, reorder, configure, and remove **Trigger** (`Webhook`, `Schedule`, `Manual`) and action steps (**Transform**, **Code**, **Filter**, **Branch**, **HTTP Request**, **AI Prompt**, **Delay**, **Output**) using `+` connectors directly on the canvas, including side-by-side True/False branch paths.
-- **Manage Flows & Start from Templates**: Toggle flows Active or Paused, search, duplicate, delete, or import/export portable JSON workflow files. Launch new automations in one click from starter templates including *Daily Digest Builder*, *Webhook → JSON Transform → Filter → Notify*, *Customer Feedback Triage Pipeline*, and *Expense Receipt Classifier*.
-- **Inspect Persistent Run History**: Every local simulation run is logged under **Runs** with pass, filtered, or failed badges, per-step execution trace, interpolated inputs, structured JSON outputs, and unresolved-expression warnings.
-- **Use Nimi AI on demand (`AI Flow Architect`)**:
-  - **Natural-Language → Executable Workflow Generator**: Describe an automation goal in plain English to generate a runnable JSON workflow (Trigger + Steps + sample trigger payload) and add it to your workspace in one click.
-  - **Flow Debugger & Optimizer**: Review the currently active flow and its latest run output to identify missing error paths, expression typos, or simplification wins.
-- **Share Flow & Run Summaries Across Nimi Apps (`io.github.nimiplatform.activepieces.flows.v1`)**: When permitted in Nimi Home Integrations, other local Nimi apps can read your flow catalog (`flows.list`) and local simulation run history (`flows.get_runs`).
+- **Secure Self-Hosted Connection**: Connect to your own Activepieces server URL with a Bearer API key protected by OS-level Electron `safeStorage` encryption (atomic `0600` storage, never written in plaintext, and never exposed to the renderer process).
+- **Live Workspace Inspection**: Browse real projects (`/api/v1/projects`), flows (`/api/v1/flows` & `/api/v1/flows/:id`), flow-run logs and step outputs (`/api/v1/flow-runs` & `/api/v1/flow-runs/:id`), and sanitized app connection metadata (`/api/v1/app-connections`).
+- **Fail-Closed Safety Guard**: Starts in **Read-Only Mode** by default. Flow enable/disable, flow deletion, webhook triggers, and run retries are blocked fail-closed in the Electron main-process proxy (HTTP 403) unless you explicitly unlock guarded actions and confirm each irreversible operation.
+- **AI Workflow Debugger & Failure Analyst**: Invoke `flow_architect` (`text.generate`) on demand through Nimi Runtime to diagnose failed flow runs, inspect step error traces, and suggest resilient retries or guards without automatically modifying or triggering workflows.
 
-## Setup and sign-in
+## First Steps
 
-- No sign-in or Nimi PC connection is required to create flows, edit steps, run local simulations, browse templates, inspect run history, or import/export flow JSON.
-- Connecting to Nimi PC is requested only on demand when you invoke the **AI Flow Architect** (`flow_architect` text slot). Model selection is managed in Nimi Center, and cross-app integration permissions are managed under Nimi Home Integrations.
+1. Launch your self-hosted Activepieces server (Docker or local instance) and generate a project/platform API key.
+2. Enter your Activepieces Server URL (for example `http://127.0.0.1:8080`), Bearer API key, and optional Project ID, then click **Test Connection** and **Connect & Save**.
+3. Inspect live flows, step trees, run logs, and app connections in Read-Only Mode.
+4. Only toggle **Unlock Guarded Mutations** when you explicitly intend to enable/disable a flow, delete a flow, trigger a webhook, or retry a run.
 
-## Data and storage
+## Data Handling & Limitations
 
-- All automation flows, step configurations, sample trigger payloads, and simulation run logs are stored locally in your browser's `localStorage` and remain private on your device.
-- Local flow execution simulates HTTP Requests, Delays, and Output sinks deterministically in-browser without making outbound third-party network calls or requiring external webhook servers or API keys.
-- When you use the **AI Flow Architect**, only the workflow goal prompt or compact summary of your active flow and latest run is sent through your chosen Nimi Runtime model.
-
-## Limits and help
-
-- This local-first adaptation runs flows via an in-browser deterministic simulator rather than a remote Node/Redis worker cluster; live third-party OAuth connectors, background cron daemons, and proprietary Enterprise modules (`packages/ee/`) are intentionally excluded.
-- Code steps execute safe, deterministic built-in transforms and formulas rather than arbitrary remote server code.
-- AI-generated workflows and debugging suggestions are produced by your configured Nimi model—review generated conditions, expressions, and payloads before exporting or relying on them.
-- Adapted strictly from the MIT-licensed open-source portions of [Activepieces](https://github.com/activepieces/activepieces) by Activepieces Inc. and contributors. Report Nimi adaptation issues at [nimiplatform/activepieces](https://github.com/nimiplatform/activepieces/issues).
+- All Activepieces API requests are proxied through the Electron main process strictly to your configured server origin (SSRF-filtered, credentials stripped from renderer and query strings).
+- Signing out or revoking your Nimi session immediately relocks mutations, clears stored credentials, and resets the account-scoped renderer.
+- This companion does not embed PostgreSQL, Redis, or the Activepieces execution worker locally.
+- Report issues at <https://github.com/nimiplatform/activepieces/issues>.

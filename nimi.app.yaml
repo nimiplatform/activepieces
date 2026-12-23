@@ -2,52 +2,51 @@ schema_version: 2
 manifest_role: submitted-input
 profile: standalone
 app_id: io.github.nimiplatform.activepieces
-public_slug: activepieces
 carriers:
-  - managed-web
-  - web
-routing_mode: spa
+  - native
 surface_tone: auto
 access_mode: guest-preview
 locales:
   en:
     display_name: Activepieces
-    summary: Local-first visual workflow automation studio with branching flow builder, expression interpolation, deterministic local simulator, run history inspector, starter templates, JSON import/export, and on-demand Nimi AI Flow Architect.
+    summary: Native Activepieces REST API v1 companion with Electron safeStorage Bearer key protection, live projects, flows, run logs, and app connections inspection, fail-closed mutation/webhook guards, and AI Workflow Debugger.
   zh:
-    display_name: Activepieces 自动化工作流
-    summary: 本地优先的可视化自动化工作流工作室，内置分支流程画布、表达式插值、确定性逐步模拟器、运行历史与 JSON 检视器、开箱即用模板、JSON 导入导出以及按需 Nimi AI 流程架构师。
+    display_name: Activepieces 自动化伴侣
+    summary: 原生桌面版 Activepieces REST API v1 伴侣，采用 Electron safeStorage 保护 Bearer API 密钥，支持实时项目、流程、运行日志与应用连接检视、默认锁定的流程启停/删除/Webhook 安全守卫及按需 AI 工作流排障助手。
 app_access:
   - runtime.consume
-  - integration.provide
 ai_slots:
   - slot_id: flow_architect
     capability_contract: text.generate
-    label: AI Flow Architect
-    description: Generates runnable multi-step automation workflows from natural-language goals and audits active flows and simulation run logs for missing error paths, expression typos, or simplification wins.
+    label: AI Workflow Debugger & Failure Analyst
+    description: Inspects live Activepieces flow step graphs and failed flow-run logs to explain root causes and suggest resilient error-handling improvements without mutating or triggering flows.
     required: true
-remote_access:
-  mode: direct
 storage_policy:
-  kind: nimi-mediated-default
-build:
-  output_dir: dist/renderer
-  build_command: pnpm run build
-  test_command: pnpm run test:app
-  targets:
-    desktop-universal:
-      payload_path: dist/renderer
-      runtime_entry: payload/index.html
-      build_command: pnpm run build
-    web:
-      payload_path: dist-web
-      runtime_entry: payload/index.html
-      build_command: pnpm run build:web
+  kind: app-owned-os-storage
+  os_storage_disclosure:
+    - path_pattern: Electron userData within the Nimi host profile (activepieces-companion/connection.json)
+      purpose: Stores your configured Activepieces server URL, label, optional default project ID, and Electron safeStorage-encrypted API key (atomic 0600 writes, never plaintext; falls back to session-only memory when OS encryption is unavailable)
+      expected_size_band: Under 64 KiB
+    - path_pattern: Electron userData within the Nimi host profile (activepieces-companion/proxy-allowlist.json)
+      purpose: Machine-local allowlist restricting the main-process Activepieces API proxy strictly to your configured server origin
+      expected_size_band: Under 64 KiB
 local_development:
   electron:
     renderer_origin: http://127.0.0.1:4474
-  web:
-    command: pnpm run dev:web-renderer
-    local_port: 4474
+    host_source_directory: src-electron
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build:electron:production
+  test_command: pnpm run test:app
+  targets:
+    windows-x86_64:
+      payload_path: dist-electron-package/activepieces-nimi-shell-win32-x64
+      runtime_entry: payload/activepieces-nimi-shell.exe
+      build_command: pnpm run build:electron:production
+    macos-aarch64:
+      payload_path: dist-electron-package/activepieces-nimi-shell-darwin-arm64
+      runtime_entry: payload/activepieces-nimi-shell.app/Contents/MacOS/activepieces-nimi-shell
+      build_command: pnpm run build:electron:production
 safety_profile:
   intended_audience: general
   content_descriptors: []
@@ -64,9 +63,9 @@ safety_profile:
         export_visible_marking: absent
         machine_readable_marking: absent
   data_practices:
-    publisher_direct_external_network: false
+    publisher_direct_external_network: true
     telemetry: []
-    third_party_account: none
+    third_party_account: required
     user_content_sharing: none
     commercial_features: []
     sensitive_data_categories: []
