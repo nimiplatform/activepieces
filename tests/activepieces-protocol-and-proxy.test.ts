@@ -128,7 +128,7 @@ describe('Activepieces Native Proxy, safeStorage & Fail-Closed Safety Guard', ()
 
     const snapshot = await fetchActivepiecesSnapshot(proxyBaseUrl, 'proj_main', proxyFetch);
     expect(snapshot.projects).toHaveLength(1);
-    expect(snapshot.flows).toHaveLength(1);
+    expect(snapshot.flows).toHaveLength(2);
     expect(snapshot.flowRuns).toHaveLength(1);
     expect(snapshot.appConnections).toHaveLength(1);
 
@@ -155,6 +155,11 @@ describe('Activepieces Native Proxy, safeStorage & Fail-Closed Safety Guard', ()
     });
     expect(rawUnconfirmed.status).toBe(403);
 
+    // Activepieces domain error envelope { code, params: { message } } surfaces exact upstream reason
+    await expect(
+      setFlowStatus(proxyBaseUrl, 'flow_draft_unpublished', 'ENABLED', proxyFetch),
+    ).rejects.toThrow('Publish the flow before turning it on');
+
     // Unlocked + explicit confirmation succeeds
     const toggled = await setFlowStatus(proxyBaseUrl, 'flow_invoice_sync', 'ENABLED', proxyFetch);
     expect(toggled.status).toBe('ENABLED');
@@ -166,7 +171,7 @@ describe('Activepieces Native Proxy, safeStorage & Fail-Closed Safety Guard', ()
     expect(srv.state.retriedRuns).toContain('run_fail_01');
 
     await deleteFlow(proxyBaseUrl, 'flow_invoice_sync', proxyFetch);
-    expect(srv.state.flows).toHaveLength(0);
+    expect(srv.state.flows.some((f) => f.id === 'flow_invoice_sync')).toBe(false);
   });
 
   it('relocks safety, clears credentials, and resets renderer on session invalidation', async () => {

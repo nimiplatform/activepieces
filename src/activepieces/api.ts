@@ -65,12 +65,22 @@ async function requestJson<T>(
   }
 
   if (!res.ok) {
+    const rec =
+      parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : null;
+    const params =
+      rec?.params && typeof rec.params === 'object'
+        ? (rec.params as Record<string, unknown>)
+        : null;
     const errMsg =
-      (parsed && typeof parsed === 'object' && 'error' in parsed && typeof (parsed as Record<string, unknown>).error === 'string'
-        ? ((parsed as Record<string, unknown>).error as string)
-        : parsed && typeof parsed === 'object' && 'message' in parsed && typeof (parsed as Record<string, unknown>).message === 'string'
-          ? ((parsed as Record<string, unknown>).message as string)
-          : `Activepieces API returned HTTP ${res.status}`);
+      (typeof params?.message === 'string' && params.message.trim()
+        ? params.message.trim()
+        : typeof rec?.message === 'string' && rec.message.trim()
+          ? rec.message.trim()
+          : typeof rec?.error === 'string' && rec.error.trim()
+            ? rec.error.trim()
+            : typeof rec?.code === 'string' && rec.code.trim()
+              ? rec.code.trim()
+              : `Activepieces API returned HTTP ${res.status}`);
     throw new ActivepiecesApiError(errMsg, res.status);
   }
 

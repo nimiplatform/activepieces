@@ -80,6 +80,7 @@ export interface ActivepiecesFlow {
   readonly id: string;
   readonly projectId: string;
   readonly status: 'ENABLED' | 'DISABLED' | string;
+  readonly publishedVersionId?: string | null;
   readonly created?: string;
   readonly updated?: string;
   readonly version: ActivepiecesFlowVersion;

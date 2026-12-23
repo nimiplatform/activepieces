@@ -9,6 +9,7 @@ export interface ActivepiecesTestServerHandle {
       id: string;
       projectId: string;
       status: 'ENABLED' | 'DISABLED';
+      publishedVersionId?: string | null;
       version: {
         id: string;
         displayName: string;
@@ -43,6 +44,7 @@ export async function startActivepiecesTestServer(): Promise<ActivepiecesTestSer
         id: 'flow_invoice_sync',
         projectId: 'proj_main',
         status: 'DISABLED',
+        publishedVersionId: 'fv_1',
         version: {
           id: 'fv_1',
           displayName: 'Invoice Webhook -> Slack Digest',
@@ -56,6 +58,22 @@ export async function startActivepiecesTestServer(): Promise<ActivepiecesTestSer
               displayName: 'Format Digest',
               type: 'CODE',
             },
+          },
+        },
+      },
+      {
+        id: 'flow_draft_unpublished',
+        projectId: 'proj_main',
+        status: 'DISABLED',
+        publishedVersionId: null,
+        version: {
+          id: 'fv_2',
+          displayName: 'Unpublished Draft Flow',
+          valid: false,
+          trigger: {
+            name: 'trigger',
+            displayName: 'Select Trigger',
+            type: 'EMPTY',
           },
         },
       },
@@ -132,7 +150,17 @@ export async function startActivepiecesTestServer(): Promise<ActivepiecesTestSer
           request?: { status?: 'ENABLED' | 'DISABLED' };
         };
         if (body.type === 'CHANGE_STATUS' && body.request?.status) {
-          state.flows[idx] = { ...state.flows[idx], status: body.request.status };
+          if (body.request.status === 'ENABLED' && !state.flows[idx]!.publishedVersionId) {
+            res.statusCode = 400;
+            res.end(
+              JSON.stringify({
+                code: 'FLOW_OPERATION_INVALID',
+                params: { message: 'Publish the flow before turning it on' },
+              }),
+            );
+            return;
+          }
+          state.flows[idx] = { ...state.flows[idx]!, status: body.request.status };
         }
         res.end(JSON.stringify(state.flows[idx]));
         return;
