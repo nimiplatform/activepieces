@@ -21,4 +21,4 @@ Connect Nimi Desktop directly to your self-hosted Activepieces instance (100% MI
 - All Activepieces API requests are proxied through the Electron main process strictly to your configured server origin (SSRF-filtered, credentials stripped from renderer and query strings).
 - Signing out or revoking your Nimi session immediately relocks mutations, clears stored credentials, and resets the account-scoped renderer.
 - This companion does not embed PostgreSQL, Redis, or the Activepieces execution worker locally.
-- Report issues at <https://github.com/nimiplatform/activepieces/issues>.
+- Report issues at [Nimi Issues](https://github.com/nimiplatform/nimi/issues).

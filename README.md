@@ -1,3 +1,9 @@
+> **Independent Nimi adaptation** of [activepieces/activepieces](https://github.com/activepieces/activepieces)
+>
+> Nimi maintains this unofficial fork. No upstream endorsement is implied. [Report issues with this version to Nimi](https://github.com/nimiplatform/nimi/issues).
+>
+> Upstream maintainers are welcome to take over the integration. We honor requests to remove it even when the license allows continued use. [Adaptation policy](https://github.com/nimiplatform/nimi/blob/main/OPEN_SOURCE_ADAPTATIONS.md) · [ecosystem@nimi.ai](mailto:ecosystem@nimi.ai)
+
 # Activepieces (Nimi App Adaptation)
 
 Local-first visual workflow automation studio adapted from the MIT-licensed open-source core of [Activepieces](https://github.com/activepieces/activepieces) (`v0.96.0`, upstream baseline commit `a7c64d18`) for Nimi (`managed-web` + `web`).
